@@ -1,738 +1,13 @@
 {
-  "last_updated": "2026-12-26T01:00:55.625853+00:00",
+  "last_updated": "2026-12-26T07:10:56.769793+00:00",
   "stats": {
     "cycles_run": 0,
-    "blocks_processed": 34605,
-    "findings_total": 20,
+    "blocks_processed": 193,
+    "findings_total": 4,
     "started_at": null,
     "last_cycle_success": null
   },
   "latest_findings": [
-    {
-      "id": "iforest_105016445_1798163392",
-      "type": "multivariate_anomaly",
-      "block": 105016445,
-      "timestamp": "2026-12-25T01:46:42+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "c4d10344d60ee7399dd701e6becb47beb4bdd137bf910e252d3fff68213b978d",
-      "hex_hash": "0xc4d10344d60ee7399dd701e6becb47beb4bdd137bf910e252d3fff68213b978d",
-      "insight": "Multivariate anomaly triggered across multiple metrics. Complex on-chain event. \ud83d\udd0d Action: Monitor for additional anomalous blocks, large wallet movements, bridge inflows/outflows, or protocol announcements.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "isolation_score": -0.808815,
-        "contamination": 0.02,
-        "tx_count": 2,
-        "total_value_mnt": 2303.0334,
-        "large_tx_count": 1,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "zscore",
-          "isolation_forest"
-        ]
-      },
-      "method": "isolation_forest",
-      "transfers": [
-        {
-          "tx_hash": "0x66884161ffbf5ec7689071781103f982a5cc86a0f2c760fd2aea857bf0f82059",
-          "from": "0x0000004eba872864a71b957180eb17dff71bb8f1",
-          "to": "0x7647b72b4c89446f7d86bb7a30fd51b6d91577aa",
-          "value_mnt": 2303.0334,
-          "value_usd": 1957.58,
-          "label_from": "unknown",
-          "label_to": "unknown",
-          "block": 105016445,
-          "is_contract": false
-        }
-      ],
-      "investment_signal": "Multi-dimensional outlier across tx volume, value, and wallet dimensions \u2014 warrants immediate position review.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "HIGH-PRIORITY INVESTIGATION",
-      "reasons": [
-        "Multivariate outlier detected (tx volume + value + wallet diversity)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0xdacb01307730811d38252c8434faaa003c943d59566cca5852d249128521f370",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0xdacb01307730811d38252c8434faaa003c943d59566cca5852d249128521f370",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "moe_imbalance_105016521_1798163392",
-      "type": "liquidity_imbalance",
-      "block": 105016521,
-      "timestamp": "2026-12-25T01:49:52.957022+00:00",
-      "confidence": 0.93,
-      "confidence_pct": 93,
-      "hash": "1db8ade10ba6b1d3729fe226616e4f23fce543c89a54e58793785f5bb04f4048",
-      "hex_hash": "0x1db8ade10ba6b1d3729fe226616e4f23fce543c89a54e58793785f5bb04f4048",
-      "insight": "\ud83d\udca7 LIQUIDITY IMBALANCE \u2014 Merchant Moe / Mantle DEX\n\nMerchant Moe WETH/MNT pool reserve ratio imbalance detected. Pool is asymmetric: one side holds 2,500,000.0 vs 250.0 (ratio imbalance: 50.0% from 50/50 equilibrium). Total pool value ~$3,000,000. Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity. Source: Mantle RPC direct contract read.\n\n\ud83d\udccd Observation: Merchant Moe WETH/MNT pool reserve deviation detected (pool value ~$3,000,000). Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity.\n\ud83d\udd0d Action: Monitor for arbitrage stabilization and follow-on reserve changes",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "reserve0_mnt": 2500000.0,
-        "reserve1_weth": 250.0,
-        "avg_reserve0_mnt": 2500000.0,
-        "r0_delta_pct": 49.99,
-        "r1_delta_pct": 49.99,
-        "pool_usd": 3000000.0,
-        "imbalance_ratio": 0.4999,
-        "is_ratio_imbalance": true
-      },
-      "method": "reserve_analysis",
-      "transfers": [],
-      "investment_signal": "Merchant Moe pool ratio imbalance 50.0% from equilibrium ($3,000,000 pool). Asymmetric reserves may indicate recent large swaps or LP changes.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [
-        "Merchant Moe",
-        "Agni Finance",
-        "FusionX"
-      ],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Liquidity pool reserve shifted by 49.99% (ratio: 0.50)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x444b5adcac564ee4912b9b1ede25eb3c00a0658cec1a1364b97451f285373aed",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x444b5adcac564ee4912b9b1ede25eb3c00a0658cec1a1364b97451f285373aed",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "zscore_tx_105027993_1798186407",
-      "type": "tx_spike",
-      "block": 105027993,
-      "timestamp": "2026-12-25T08:11:38+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "22d830146f580295b5bd703e01d2fd82d93af25dae495d690bb6e5a08bc3ccd7",
-      "hex_hash": "0x22d830146f580295b5bd703e01d2fd82d93af25dae495d690bb6e5a08bc3ccd7",
-      "insight": "Transaction volume spike on Mantle. Detected activity is statistically unusual. Possible explanations include protocol activity, coordinated transactions, bridge activity, or large wallet movements. \ud83d\udd0d Action: Monitor for additional anomalous blocks.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "tx_count": 7,
-        "mean_tx": 1.3,
-        "zscore": 7.1041,
-        "threshold": 3.5,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "isolation_forest",
-          "zscore"
-        ]
-      },
-      "method": "zscore",
-      "transfers": [],
-      "investment_signal": "Elevated on-chain activity (7 txs, z=7.1\u03c3) may indicate protocol catalyst \u2014 monitor for follow-on price action.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Transaction count (7) exceeded recent baseline (1)",
-        "Statistically significant spike (z=7.10\u03c3, threshold: 3.5\u03c3)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x1d6c025bf7cba098799208cd92b5499fc64d47f186de8525661760c9eea27c36",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x1d6c025bf7cba098799208cd92b5499fc64d47f186de8525661760c9eea27c36",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "zscore_tx_105028028_1798186407",
-      "type": "tx_spike",
-      "block": 105028028,
-      "timestamp": "2026-12-25T08:12:48+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "998c828068556aa0fdb814136a00639a27c66dd00d721ac28d3c7fa2e2300857",
-      "hex_hash": "0x998c828068556aa0fdb814136a00639a27c66dd00d721ac28d3c7fa2e2300857",
-      "insight": "Transaction volume spike on Mantle. Detected activity is statistically unusual. Possible explanations include protocol activity, coordinated transactions, bridge activity, or large wallet movements. \ud83d\udd0d Action: Monitor for additional anomalous blocks.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "tx_count": 5,
-        "mean_tx": 1.3,
-        "zscore": 4.6127,
-        "threshold": 3.5,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "isolation_forest",
-          "zscore"
-        ]
-      },
-      "method": "zscore",
-      "transfers": [],
-      "investment_signal": "Elevated on-chain activity (5 txs, z=4.6\u03c3) may indicate protocol catalyst \u2014 monitor for follow-on price action.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Transaction count (5) exceeded recent baseline (1)",
-        "Statistically significant spike (z=4.61\u03c3, threshold: 3.5\u03c3)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x07a964f27472f62942edda8959b6e20140586be4de06a5db3094fa397a8717ff",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x07a964f27472f62942edda8959b6e20140586be4de06a5db3094fa397a8717ff",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "iforest_105027993_1798186408",
-      "type": "multivariate_anomaly",
-      "block": 105027993,
-      "timestamp": "2026-12-25T08:11:38+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "2bd9ebb55d4e9783e8cdcb409fbad73a24373f8b376d9ad293efdacde92e3234",
-      "hex_hash": "0x2bd9ebb55d4e9783e8cdcb409fbad73a24373f8b376d9ad293efdacde92e3234",
-      "insight": "Multivariate anomaly triggered across multiple metrics. Complex on-chain event. \ud83d\udd0d Action: Monitor for additional anomalous blocks, large wallet movements, bridge inflows/outflows, or protocol announcements.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "isolation_score": -0.815979,
-        "contamination": 0.02,
-        "tx_count": 7,
-        "total_value_mnt": 0.0,
-        "large_tx_count": 0,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "isolation_forest",
-          "zscore"
-        ]
-      },
-      "method": "isolation_forest",
-      "transfers": [],
-      "investment_signal": "Multi-dimensional outlier across tx volume, value, and wallet dimensions \u2014 warrants immediate position review.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "HIGH-PRIORITY INVESTIGATION",
-      "reasons": [
-        "Multivariate outlier detected (tx volume + value + wallet diversity)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x5a1fa3edcbe155add425ecdc4fd83d51ce8c07dd42d024fd688a22a8a84cd7d6",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x5a1fa3edcbe155add425ecdc4fd83d51ce8c07dd42d024fd688a22a8a84cd7d6",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "iforest_105028028_1798186408",
-      "type": "multivariate_anomaly",
-      "block": 105028028,
-      "timestamp": "2026-12-25T08:12:48+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "fe65807b4b89b071348dc1468e48053e1a821fd15ea612e48895b7e315025963",
-      "hex_hash": "0xfe65807b4b89b071348dc1468e48053e1a821fd15ea612e48895b7e315025963",
-      "insight": "Multivariate anomaly triggered across multiple metrics. Complex on-chain event. \ud83d\udd0d Action: Monitor for additional anomalous blocks, large wallet movements, bridge inflows/outflows, or protocol announcements.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "isolation_score": -0.846206,
-        "contamination": 0.02,
-        "tx_count": 5,
-        "total_value_mnt": 0.0,
-        "large_tx_count": 0,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "isolation_forest",
-          "zscore"
-        ]
-      },
-      "method": "isolation_forest",
-      "transfers": [],
-      "investment_signal": "Multi-dimensional outlier across tx volume, value, and wallet dimensions \u2014 warrants immediate position review.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "HIGH-PRIORITY INVESTIGATION",
-      "reasons": [
-        "Multivariate outlier detected (tx volume + value + wallet diversity)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x7d366138b2e71653d8ae4c196d294b98cdbd81ee4c9964c0af8df929c27d6aa4",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x7d366138b2e71653d8ae4c196d294b98cdbd81ee4c9964c0af8df929c27d6aa4",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "moe_imbalance_105028031_1798186408",
-      "type": "liquidity_imbalance",
-      "block": 105028031,
-      "timestamp": "2026-12-25T08:13:28.148188+00:00",
-      "confidence": 0.93,
-      "confidence_pct": 93,
-      "hash": "57aa1e884be075aa548d12f0f2554433ff04154383230b940acfbfa4fc640e85",
-      "hex_hash": "0x57aa1e884be075aa548d12f0f2554433ff04154383230b940acfbfa4fc640e85",
-      "insight": "\ud83d\udca7 LIQUIDITY IMBALANCE \u2014 Merchant Moe / Mantle DEX\n\nMerchant Moe WETH/MNT pool reserve ratio imbalance detected. Pool is asymmetric: one side holds 2,500,000.0 vs 250.0 (ratio imbalance: 50.0% from 50/50 equilibrium). Total pool value ~$3,000,000. Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity. Source: Mantle RPC direct contract read.\n\n\ud83d\udccd Observation: Merchant Moe WETH/MNT pool reserve deviation detected (pool value ~$3,000,000). Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity.\n\ud83d\udd0d Action: Monitor for arbitrage stabilization and follow-on reserve changes",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "reserve0_mnt": 2500000.0,
-        "reserve1_weth": 250.0,
-        "avg_reserve0_mnt": 2500000.0,
-        "r0_delta_pct": 49.99,
-        "r1_delta_pct": 49.99,
-        "pool_usd": 3000000.0,
-        "imbalance_ratio": 0.4999,
-        "is_ratio_imbalance": true
-      },
-      "method": "reserve_analysis",
-      "transfers": [],
-      "investment_signal": "Merchant Moe pool ratio imbalance 50.0% from equilibrium ($3,000,000 pool). Asymmetric reserves may indicate recent large swaps or LP changes.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [
-        "Merchant Moe",
-        "Agni Finance",
-        "FusionX"
-      ],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Liquidity pool reserve shifted by 49.99% (ratio: 0.50)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0xbd6cbe552843dfd160abc147ff0ea5bf19ef7ca36b143f0af11cc1da274e4c0e",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0xbd6cbe552843dfd160abc147ff0ea5bf19ef7ca36b143f0af11cc1da274e4c0e",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "zscore_tx_105041607_1798213645",
-      "type": "tx_spike",
-      "block": 105041607,
-      "timestamp": "2026-12-25T15:45:26+00:00",
-      "confidence": 0.9423,
-      "confidence_pct": 94,
-      "hash": "20a3e7a749d6c3ae3d10655b55b440c5e9c318774ef6baeffbb251a4e7c53097",
-      "hex_hash": "0x20a3e7a749d6c3ae3d10655b55b440c5e9c318774ef6baeffbb251a4e7c53097",
-      "insight": "Transaction volume spike on Mantle. Detected activity is statistically unusual. Possible explanations include protocol activity, coordinated transactions, bridge activity, or large wallet movements. \ud83d\udd0d Action: Monitor for additional anomalous blocks.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "tx_count": 7,
-        "mean_tx": 1.62,
-        "zscore": 3.9229,
-        "threshold": 3.5
-      },
-      "method": "zscore",
-      "transfers": [],
-      "investment_signal": "Elevated on-chain activity (7 txs, z=3.9\u03c3) may indicate protocol catalyst \u2014 monitor for follow-on price action.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Transaction count (7) exceeded recent baseline (2)",
-        "Statistically significant spike (z=3.92\u03c3, threshold: 3.5\u03c3)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x9dd443c829f35f095bcefbf58e124d536b899dfc83db9879f8b3a27212a9e8dd",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x9dd443c829f35f095bcefbf58e124d536b899dfc83db9879f8b3a27212a9e8dd",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "zscore_tx_105041609_1798213645",
-      "type": "tx_spike",
-      "block": 105041609,
-      "timestamp": "2026-12-25T15:45:30+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "27cd86e94f553917ac7e5e8199bd1a532c1ddcca4b0194377c3460eeb818acf2",
-      "hex_hash": "0x27cd86e94f553917ac7e5e8199bd1a532c1ddcca4b0194377c3460eeb818acf2",
-      "insight": "Transaction volume spike on Mantle. Detected activity is statistically unusual. Possible explanations include protocol activity, coordinated transactions, bridge activity, or large wallet movements. \ud83d\udd0d Action: Monitor for additional anomalous blocks.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "tx_count": 11,
-        "mean_tx": 1.62,
-        "zscore": 6.8415,
-        "threshold": 3.5,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "isolation_forest",
-          "zscore"
-        ]
-      },
-      "method": "zscore",
-      "transfers": [],
-      "investment_signal": "Elevated on-chain activity (11 txs, z=6.8\u03c3) may indicate protocol catalyst \u2014 monitor for follow-on price action.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Transaction count (11) exceeded recent baseline (2)",
-        "Statistically significant spike (z=6.84\u03c3, threshold: 3.5\u03c3)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x63124bae0ef4d1b082c86744c616340eb4470fb7b689364432432281c038a231",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x63124bae0ef4d1b082c86744c616340eb4470fb7b689364432432281c038a231",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "iforest_105041554_1798213645",
-      "type": "multivariate_anomaly",
-      "block": 105041554,
-      "timestamp": "2026-12-25T15:43:40+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "bb1bc36fcbfd44bdc90574c793ed7cb1bd7555bd14cd63d0e2c56e34395fa8d7",
-      "hex_hash": "0xbb1bc36fcbfd44bdc90574c793ed7cb1bd7555bd14cd63d0e2c56e34395fa8d7",
-      "insight": "Multivariate anomaly triggered across multiple metrics. Complex on-chain event. \ud83d\udd0d Action: Monitor for additional anomalous blocks, large wallet movements, bridge inflows/outflows, or protocol announcements.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "isolation_score": -0.820037,
-        "contamination": 0.02,
-        "tx_count": 2,
-        "total_value_mnt": 149.0522,
-        "large_tx_count": 0
-      },
-      "method": "isolation_forest",
-      "transfers": [],
-      "investment_signal": "Multi-dimensional outlier across tx volume, value, and wallet dimensions \u2014 warrants immediate position review.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "HIGH-PRIORITY INVESTIGATION",
-      "reasons": [
-        "Multivariate outlier detected (tx volume + value + wallet diversity)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0xd6d1962ad572b8760a7e6a641b0b475a2cce0aabcea2b4a7a0dc844ec0027932",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0xd6d1962ad572b8760a7e6a641b0b475a2cce0aabcea2b4a7a0dc844ec0027932",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "iforest_105041609_1798213645",
-      "type": "multivariate_anomaly",
-      "block": 105041609,
-      "timestamp": "2026-12-25T15:45:30+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "f3dffebd6778d55fc8de00327549934273ab00cd17b4411065f59a6772a6854a",
-      "hex_hash": "0xf3dffebd6778d55fc8de00327549934273ab00cd17b4411065f59a6772a6854a",
-      "insight": "Multivariate anomaly triggered across multiple metrics. Complex on-chain event. \ud83d\udd0d Action: Monitor for additional anomalous blocks, large wallet movements, bridge inflows/outflows, or protocol announcements.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "isolation_score": -0.825023,
-        "contamination": 0.02,
-        "tx_count": 11,
-        "total_value_mnt": 0.0,
-        "large_tx_count": 0,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "isolation_forest",
-          "zscore"
-        ]
-      },
-      "method": "isolation_forest",
-      "transfers": [],
-      "investment_signal": "Multi-dimensional outlier across tx volume, value, and wallet dimensions \u2014 warrants immediate position review.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "HIGH-PRIORITY INVESTIGATION",
-      "reasons": [
-        "Multivariate outlier detected (tx volume + value + wallet diversity)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0xb6a013fae2e203cccdd2f97537ec3338bef967a3987de85bdd4f8955fca075ad",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0xb6a013fae2e203cccdd2f97537ec3338bef967a3987de85bdd4f8955fca075ad",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "moe_imbalance_105041650_1798213645",
-      "type": "liquidity_imbalance",
-      "block": 105041650,
-      "timestamp": "2026-12-25T15:47:25.525077+00:00",
-      "confidence": 0.93,
-      "confidence_pct": 93,
-      "hash": "ca7f977e6cc02d0f3a72526146f8ac0adb4a18c5af6d5cbc2e1920ea53f56210",
-      "hex_hash": "0xca7f977e6cc02d0f3a72526146f8ac0adb4a18c5af6d5cbc2e1920ea53f56210",
-      "insight": "\ud83d\udca7 LIQUIDITY IMBALANCE \u2014 Merchant Moe / Mantle DEX\n\nMerchant Moe WETH/MNT pool reserve ratio imbalance detected. Pool is asymmetric: one side holds 2,500,000.0 vs 250.0 (ratio imbalance: 50.0% from 50/50 equilibrium). Total pool value ~$3,000,000. Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity. Source: Mantle RPC direct contract read.\n\n\ud83d\udccd Observation: Merchant Moe WETH/MNT pool reserve deviation detected (pool value ~$3,000,000). Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity.\n\ud83d\udd0d Action: Monitor for arbitrage stabilization and follow-on reserve changes",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "reserve0_mnt": 2500000.0,
-        "reserve1_weth": 250.0,
-        "avg_reserve0_mnt": 2500000.0,
-        "r0_delta_pct": 49.99,
-        "r1_delta_pct": 49.99,
-        "pool_usd": 3000000.0,
-        "imbalance_ratio": 0.4999,
-        "is_ratio_imbalance": true
-      },
-      "method": "reserve_analysis",
-      "transfers": [],
-      "investment_signal": "Merchant Moe pool ratio imbalance 50.0% from equilibrium ($3,000,000 pool). Asymmetric reserves may indicate recent large swaps or LP changes.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [
-        "Merchant Moe",
-        "Agni Finance",
-        "FusionX"
-      ],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Liquidity pool reserve shifted by 49.99% (ratio: 0.50)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0xffaafadcbb1c39a3ad5de126dbed9b4421dc3ddbe760a2ef001afd27f5595c82",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0xffaafadcbb1c39a3ad5de126dbed9b4421dc3ddbe760a2ef001afd27f5595c82",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "zscore_tx_105050905_1798232229",
-      "type": "tx_spike",
-      "block": 105050905,
-      "timestamp": "2026-12-25T20:55:22+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "33a790eef76e8500187a837b1fc73f21ed394312e83917bb92492f01acf4712a",
-      "hex_hash": "0x33a790eef76e8500187a837b1fc73f21ed394312e83917bb92492f01acf4712a",
-      "insight": "Transaction volume spike on Mantle. Detected activity is statistically unusual. Possible explanations include protocol activity, coordinated transactions, bridge activity, or large wallet movements. \ud83d\udd0d Action: Monitor for additional anomalous blocks.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "tx_count": 5,
-        "mean_tx": 1.29,
-        "zscore": 5.4618,
-        "threshold": 3.5,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "zscore",
-          "isolation_forest"
-        ]
-      },
-      "method": "zscore",
-      "transfers": [],
-      "investment_signal": "Elevated on-chain activity (5 txs, z=5.5\u03c3) may indicate protocol catalyst \u2014 monitor for follow-on price action.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Transaction count (5) exceeded recent baseline (1)",
-        "Statistically significant spike (z=5.46\u03c3, threshold: 3.5\u03c3)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x684501d89b2f02df907d5326413d5fa945af28f0e8a790e35212d63b3fa2d7cb",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x684501d89b2f02df907d5326413d5fa945af28f0e8a790e35212d63b3fa2d7cb",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "iforest_105050892_1798232230",
-      "type": "multivariate_anomaly",
-      "block": 105050892,
-      "timestamp": "2026-12-25T20:54:56+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "6077201a373e718b47475423fe80db3dfa64f170eabecbc9058ee3dfa07abda7",
-      "hex_hash": "0x6077201a373e718b47475423fe80db3dfa64f170eabecbc9058ee3dfa07abda7",
-      "insight": "Multivariate anomaly triggered across multiple metrics. Complex on-chain event. \ud83d\udd0d Action: Monitor for additional anomalous blocks, large wallet movements, bridge inflows/outflows, or protocol announcements.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "isolation_score": -0.82366,
-        "contamination": 0.02,
-        "tx_count": 2,
-        "total_value_mnt": 0.035,
-        "large_tx_count": 0
-      },
-      "method": "isolation_forest",
-      "transfers": [],
-      "investment_signal": "Multi-dimensional outlier across tx volume, value, and wallet dimensions \u2014 warrants immediate position review.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "HIGH-PRIORITY INVESTIGATION",
-      "reasons": [
-        "Multivariate outlier detected (tx volume + value + wallet diversity)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x919a1520717bcc9133818754c5678b5eadce8c93864c16c871e5b41f54bb6b75",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x919a1520717bcc9133818754c5678b5eadce8c93864c16c871e5b41f54bb6b75",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "iforest_105050905_1798232230",
-      "type": "multivariate_anomaly",
-      "block": 105050905,
-      "timestamp": "2026-12-25T20:55:22+00:00",
-      "confidence": 0.99,
-      "confidence_pct": 99,
-      "hash": "e826a75d6715f38c6a1a6e401f39bc6bf9bb1cb6ba97da56bb3e39535a9216ae",
-      "hex_hash": "0xe826a75d6715f38c6a1a6e401f39bc6bf9bb1cb6ba97da56bb3e39535a9216ae",
-      "insight": "Multivariate anomaly triggered across multiple metrics. Complex on-chain event. \ud83d\udd0d Action: Monitor for additional anomalous blocks, large wallet movements, bridge inflows/outflows, or protocol announcements.",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "isolation_score": -0.794238,
-        "contamination": 0.02,
-        "tx_count": 5,
-        "total_value_mnt": 0.0,
-        "large_tx_count": 0,
-        "multi_confirm": true,
-        "confirming_methods": [
-          "zscore",
-          "isolation_forest"
-        ]
-      },
-      "method": "isolation_forest",
-      "transfers": [],
-      "investment_signal": "Multi-dimensional outlier across tx volume, value, and wallet dimensions \u2014 warrants immediate position review.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [],
-      "signal_tier": "HIGH-PRIORITY INVESTIGATION",
-      "reasons": [
-        "Multivariate outlier detected (tx volume + value + wallet diversity)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0x21b98cf02cfb5491dee124cd6fa297b24e8b003655d184b7bbf45d72200df1ab",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0x21b98cf02cfb5491dee124cd6fa297b24e8b003655d184b7bbf45d72200df1ab",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
-    {
-      "id": "moe_imbalance_105050941_1798232230",
-      "type": "liquidity_imbalance",
-      "block": 105050941,
-      "timestamp": "2026-12-25T20:57:10.012899+00:00",
-      "confidence": 0.93,
-      "confidence_pct": 93,
-      "hash": "a5b1a09dde4ff0bb28c28f3522b86900157d469a360650fca6533ed9d2e2093c",
-      "hex_hash": "0xa5b1a09dde4ff0bb28c28f3522b86900157d469a360650fca6533ed9d2e2093c",
-      "insight": "\ud83d\udca7 LIQUIDITY IMBALANCE \u2014 Merchant Moe / Mantle DEX\n\nMerchant Moe WETH/MNT pool reserve ratio imbalance detected. Pool is asymmetric: one side holds 2,500,000.0 vs 250.0 (ratio imbalance: 50.0% from 50/50 equilibrium). Total pool value ~$3,000,000. Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity. Source: Mantle RPC direct contract read.\n\n\ud83d\udccd Observation: Merchant Moe WETH/MNT pool reserve deviation detected (pool value ~$3,000,000). Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity.\n\ud83d\udd0d Action: Monitor for arbitrage stabilization and follow-on reserve changes",
-      "insight_provider": "template",
-      "raw_metrics": {
-        "reserve0_mnt": 2500000.0,
-        "reserve1_weth": 250.0,
-        "avg_reserve0_mnt": 2500000.0,
-        "r0_delta_pct": 49.99,
-        "r1_delta_pct": 49.99,
-        "pool_usd": 3000000.0,
-        "imbalance_ratio": 0.4999,
-        "is_ratio_imbalance": true
-      },
-      "method": "reserve_analysis",
-      "transfers": [],
-      "investment_signal": "Merchant Moe pool ratio imbalance 50.0% from equilibrium ($3,000,000 pool). Asymmetric reserves may indicate recent large swaps or LP changes.",
-      "lead_time_blocks": 0,
-      "lead_time_hours": 0.0,
-      "affected_protocols": [
-        "Merchant Moe",
-        "Agni Finance",
-        "FusionX"
-      ],
-      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
-      "reasons": [
-        "Liquidity pool reserve shifted by 49.99% (ratio: 0.50)"
-      ],
-      "audit": {
-        "status": "recorded",
-        "tx_hash": "0xfc4ebc97d4d9feea92d31f7eeb3ab93150777bc6e8db9bca2f92f2520eef89aa",
-        "on_chain_id": null,
-        "explorer": "https://sepolia.mantlescan.xyz/tx/0xfc4ebc97d4d9feea92d31f7eeb3ab93150777bc6e8db9bca2f92f2520eef89aa",
-        "demo_mode": false
-      },
-      "smart_money": {
-        "clusters": 0,
-        "signals": []
-      }
-    },
     {
       "id": "zscore_tx_105058149_1798246830",
       "type": "tx_spike",
@@ -903,6 +178,143 @@
         "tx_hash": "0xef92d6fc44a15829ef09b53460a121b7e93e536d5e3280e0ea967fc8b4c9613d",
         "on_chain_id": null,
         "explorer": "https://sepolia.mantlescan.xyz/tx/0xef92d6fc44a15829ef09b53460a121b7e93e536d5e3280e0ea967fc8b4c9613d",
+        "demo_mode": false
+      },
+      "smart_money": {
+        "clusters": 0,
+        "signals": []
+      }
+    },
+    {
+      "id": "zscore_tx_105069245_1798269034",
+      "type": "tx_spike",
+      "block": 105069245,
+      "timestamp": "2026-12-26T07:06:42+00:00",
+      "confidence": 0.99,
+      "confidence_pct": 99,
+      "hash": "596cff507eb8cb2db0f25eef61741210e4c20b3d48a8d36a31742e2d70ace1e2",
+      "hex_hash": "0x596cff507eb8cb2db0f25eef61741210e4c20b3d48a8d36a31742e2d70ace1e2",
+      "insight": "Transaction volume spike on Mantle. Detected activity is statistically unusual. Possible explanations include protocol activity, coordinated transactions, bridge activity, or large wallet movements. \ud83d\udd0d Action: Monitor for additional anomalous blocks.",
+      "insight_provider": "template",
+      "raw_metrics": {
+        "tx_count": 6,
+        "mean_tx": 1.23,
+        "zscore": 7.8047,
+        "threshold": 3.5,
+        "multi_confirm": true,
+        "confirming_methods": [
+          "zscore",
+          "isolation_forest"
+        ]
+      },
+      "method": "zscore",
+      "transfers": [],
+      "investment_signal": "Elevated on-chain activity (6 txs, z=7.8\u03c3) may indicate protocol catalyst \u2014 monitor for follow-on price action.",
+      "lead_time_blocks": 0,
+      "lead_time_hours": 0.0,
+      "affected_protocols": [],
+      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
+      "reasons": [
+        "Transaction count (6) exceeded recent baseline (1)",
+        "Statistically significant spike (z=7.80\u03c3, threshold: 3.5\u03c3)"
+      ],
+      "audit": {
+        "status": "recorded",
+        "tx_hash": "0xe03c30e7a5662e3e64f45930b27da35b92ca54ff3d8c9a1bdf1f243386694519",
+        "on_chain_id": null,
+        "explorer": "https://sepolia.mantlescan.xyz/tx/0xe03c30e7a5662e3e64f45930b27da35b92ca54ff3d8c9a1bdf1f243386694519",
+        "demo_mode": false
+      },
+      "smart_money": {
+        "clusters": 0,
+        "signals": []
+      }
+    },
+    {
+      "id": "iforest_105069245_1798269034",
+      "type": "multivariate_anomaly",
+      "block": 105069245,
+      "timestamp": "2026-12-26T07:06:42+00:00",
+      "confidence": 0.99,
+      "confidence_pct": 99,
+      "hash": "a263403c46520de92e2dc741eb29c573c6eb57126ab49437e43bd58c4a4a8372",
+      "hex_hash": "0xa263403c46520de92e2dc741eb29c573c6eb57126ab49437e43bd58c4a4a8372",
+      "insight": "Multivariate anomaly triggered across multiple metrics. Complex on-chain event. \ud83d\udd0d Action: Monitor for additional anomalous blocks, large wallet movements, bridge inflows/outflows, or protocol announcements.",
+      "insight_provider": "template",
+      "raw_metrics": {
+        "isolation_score": -0.876587,
+        "contamination": 0.02,
+        "tx_count": 6,
+        "total_value_mnt": 0.0,
+        "large_tx_count": 0,
+        "multi_confirm": true,
+        "confirming_methods": [
+          "zscore",
+          "isolation_forest"
+        ]
+      },
+      "method": "isolation_forest",
+      "transfers": [],
+      "investment_signal": "Multi-dimensional outlier across tx volume, value, and wallet dimensions \u2014 warrants immediate position review.",
+      "lead_time_blocks": 0,
+      "lead_time_hours": 0.0,
+      "affected_protocols": [],
+      "signal_tier": "HIGH-PRIORITY INVESTIGATION",
+      "reasons": [
+        "Multivariate outlier detected (tx volume + value + wallet diversity)"
+      ],
+      "audit": {
+        "status": "recorded",
+        "tx_hash": "0x086f5e28f11e497b9e7dfc52e7aadd5edc773f802c653854cd3cafffb42bbbf4",
+        "on_chain_id": null,
+        "explorer": "https://sepolia.mantlescan.xyz/tx/0x086f5e28f11e497b9e7dfc52e7aadd5edc773f802c653854cd3cafffb42bbbf4",
+        "demo_mode": false
+      },
+      "smart_money": {
+        "clusters": 0,
+        "signals": []
+      }
+    },
+    {
+      "id": "moe_imbalance_105069338_1798269034",
+      "type": "liquidity_imbalance",
+      "block": 105069338,
+      "timestamp": "2026-12-26T07:10:34.391230+00:00",
+      "confidence": 0.93,
+      "confidence_pct": 93,
+      "hash": "108f6d8094d1b2d99007c4db5c7d249b8b3e7d7af98411f1b1330d06ecec2ee0",
+      "hex_hash": "0x108f6d8094d1b2d99007c4db5c7d249b8b3e7d7af98411f1b1330d06ecec2ee0",
+      "insight": "\ud83d\udca7 LIQUIDITY IMBALANCE \u2014 Merchant Moe / Mantle DEX\n\nMerchant Moe WETH/MNT pool reserve ratio imbalance detected. Pool is asymmetric: one side holds 2,500,000.0 vs 250.0 (ratio imbalance: 50.0% from 50/50 equilibrium). Total pool value ~$3,000,000. Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity. Source: Mantle RPC direct contract read.\n\n\ud83d\udccd Observation: Merchant Moe WETH/MNT pool reserve deviation detected (pool value ~$3,000,000). Possible causes include liquidity provision or removal, large swaps, arbitrage, or other reserve-changing activity.\n\ud83d\udd0d Action: Monitor for arbitrage stabilization and follow-on reserve changes",
+      "insight_provider": "template",
+      "raw_metrics": {
+        "reserve0_mnt": 2500000.0,
+        "reserve1_weth": 250.0,
+        "avg_reserve0_mnt": 2500000.0,
+        "r0_delta_pct": 49.99,
+        "r1_delta_pct": 49.99,
+        "pool_usd": 3000000.0,
+        "imbalance_ratio": 0.4999,
+        "is_ratio_imbalance": true
+      },
+      "method": "reserve_analysis",
+      "transfers": [],
+      "investment_signal": "Merchant Moe pool ratio imbalance 50.0% from equilibrium ($3,000,000 pool). Asymmetric reserves may indicate recent large swaps or LP changes.",
+      "lead_time_blocks": 0,
+      "lead_time_hours": 0.0,
+      "affected_protocols": [
+        "Merchant Moe",
+        "Agni Finance",
+        "FusionX"
+      ],
+      "signal_tier": "ANOMALY DETECTED - Awaiting confirmation",
+      "reasons": [
+        "Liquidity pool reserve shifted by 49.99% (ratio: 0.50)"
+      ],
+      "audit": {
+        "status": "recorded",
+        "tx_hash": "0x5f89be7ace08159f5ae6946f703fdb80b68797a4e5c11564048fce080de1a18a",
+        "on_chain_id": null,
+        "explorer": "https://sepolia.mantlescan.xyz/tx/0x5f89be7ace08159f5ae6946f703fdb80b68797a4e5c11564048fce080de1a18a",
         "demo_mode": false
       },
       "smart_money": {
